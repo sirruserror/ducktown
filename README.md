@@ -1,53 +1,126 @@
 # Downtown
-A Python SSG for building websites and web applications from Markdown files.
 
-
-## Overview
-Downtown is a lightweight static site generator (SSG) written in Python that allows you to create websites from Markdown files. It provides a simple way to convert your Markdown content into HTML, with support for custom templates, CSS, and JavaScript. The framework is designed to be easy to use and highly configurable, making it suitable for a variety of web development projects.
-
-## What is an SSG?
-A Static Site Generator (SSG) is a tool that generates a full static HTML website based on raw data and a set of templates. Unlike dynamic websites that generate pages on-the-fly using server-side code, SSGs pre-build the entire site, resulting in faster load times and improved security. SSGs are particularly popular for blogs, documentation sites, and portfolios. Some well-known SSGs include Jekyll, Hugo, and Gatsby with each having its own unique features and use cases respectively.
-
+A tiny Python static site generator. Write Markdown, run `downtown build`, get a website.
 
 ## Features
-- Convert Markdown files to HTML.
-- Easy configuration through a simple `Sitefile/.Site` JSONC file.
-- Use Javascript and CSS for enhanced interactivity and styling.
-- Customizable HTML templates for consistent site layout.
-- Supports additional configuration files for specific pages.
-- Simple command-line interface for building the site.
 
-## Installation
-You can install Downtown by cloning the repository, installing dependencies using pip:
+- **Markdown → HTML** with fenced code, tables, and table-of-contents support
+- **Front matter** (`title`, `description`, `draft`, `date`, `tags`)
+- **Simple CLI**: `init`, `build`, `serve`, `new`, `clean`
+- **Local dev server** with `--watch` rebuilds
+- **Static assets** copied from `static/`
+- **Sitemap** generation when `base_url` is set
+- **Clean templates** (bring your own, or use the built-in default)
+- **Pretty URLs** (`/about/` instead of `/about.html`) optional
+- **Legacy Sitefile support** for existing Downtown projects
+
+## Install
 
 ```bash
 git clone https://github.com/sirruserror/downtown.git
 cd downtown
-pip install -r requirements.txt
+pip install -e .
 ```
 
-## Usage
-1. Edit the `Sitefile` in the config directory to customize your site settings.
-2. Place your Markdown files in the `build/mark` directory.
-3. Optional: Create additional `.Site` configuration files in the `build/configs` directory for specific pages.
-4. Optional: Add a README for your site in the `build` directory.
-5. Optional: Edit the template HTML file in the `src/template` directory to change the basic layout of your site.
-6. Optional: Add any custom Javascript or CSS files in the build directory respectively and add them to your Sitefile/.Site file/s.
-7. Run the main script to generate your website:
-For POSIX systems:
+Or just install the dependencies and run it as a module:
+
 ```bash
-bash cmd/build.sh
+pip install -r requirements.txt
+python -m downtown --help
 ```
-For Windows systems:
 
-```batch
-cmd\build.bat
+## Quick start
+
+```bash
+downtown init my-site
+cd my-site
+downtown serve --watch
 ```
-7. The generated HTML files alongside the copied optional CSS or JS files will be available in the `build/out` directory.
 
-## Contributing
-Contributions are welcome! Please fork the repository and submit a pull request with your changes.
+Then open http://127.0.0.1:8000.
+
+## CLI
+
+```text
+downtown init [path]            Scaffold a new site
+downtown new "Page title"       Create a new Markdown page in content/
+downtown build                  Build the site into the output directory
+downtown serve [--watch]        Build, serve locally, and optionally watch for changes
+downtown clean                  Remove the output directory
+
+Options:
+  --root ROOT                   Project root (default: .)
+  --config CONFIG               Config file (default: auto-detect)
+  --version                     Show version
+```
+
+## Project layout
+
+```text
+my-site/
+  downtown.json      # site config
+  content/           # Markdown pages
+    index.md
+    about.md
+  static/            # files copied as-is (images, css, js, favicon)
+  templates/
+    default.html     # HTML template
+  public/            # build output (generated)
+```
+
+## Config (`downtown.json`)
+
+```json
+{
+  "title": "My Downtown Site",
+  "description": "A small site built with Downtown.",
+  "base_url": "https://example.com",
+  "content_dir": "content",
+  "output_dir": "public",
+  "static_dir": "static",
+  "template": "templates/default.html",
+  "clean": true,
+  "pretty_urls": false
+}
+```
+
+## Page front matter
+
+```md
+---
+title: About
+description: About this site.
+draft: false
+---
+
+# About
+
+Hello.
+```
+
+Set `draft: true` to skip a page during build.
+
+## Templates
+
+Templates are plain HTML. Downtown uses these hooks:
+
+- `data-downtown-content` — where page content is rendered
+- `data-downtown-nav` — filled with links to built pages
+- `data-downtown-brand` — replaced with the site title
+
+See `templates/default.html` for a working example.
+
+## Legacy Sitefile projects
+
+Downtown 0.2 still builds the original `config/Sitefile` layout:
+
+```json
+{
+  "metadata": { "Title": "...", "Description": "...", "Stylesheet-file": "...", "Script-file": "..." },
+  "Files": { "Index": "build/marks/index.md" }
+}
+```
 
 ## License
-This project is licensed under the BSD-3-Clause License. See the [LICENSE](LICENSE) file for details.
-Free for use and modification. Attribution is appreciated but not required. No warranty is provided.
+
+BSD-3-Clause. See [LICENSE](LICENSE).

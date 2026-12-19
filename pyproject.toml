@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "downtown-ssg"
+version = "0.2.0"
+description = "Downtown — a tiny Python static site generator."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "BSD-3-Clause"}
+authors = [{name = "Mohammed M. Abdelaal"}]
+dependencies = [
+  "markdown>=3.6",
+  "beautifulsoup4>=4.12",
+]
+
+[project.scripts]
+downtown = "downtown.cli:main"
+
+[tool.setuptools]
+packages = ["downtown"]
+
+[tool.setuptools.package-data]
+downtown = ["templates/*.html"]

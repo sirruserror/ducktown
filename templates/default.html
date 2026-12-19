@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Downtown Site</title>
+    <meta name="description" content="">
+    <style>
+      :root { --bg:#faf8f4; --ink:#1e2328; --muted:#5f6a72; --line:#d9d7d0; --accent:#1f6a5a; --max:48rem; }
+      *{box-sizing:border-box} body{margin:0;font:16px/1.7 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg)}
+      .wrap{max-width:var(--max);margin:0 auto;padding:2rem 1.25rem 4rem}
+      header{padding:1.25rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+      .brand{font:700 1.1rem/1.2 system-ui,sans-serif;color:var(--ink);text-decoration:none}
+      nav{margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font:500 .9rem/1.4 system-ui,sans-serif}
+      nav a{color:var(--muted);text-decoration:none} nav a:hover, nav a[aria-current="page"]{color:var(--accent)}
+      main h1,main h2,main h3{font-family:system-ui,sans-serif;line-height:1.2;margin:1.6rem 0 .7rem}
+      main h1{font-size:2rem;margin-top:0} main p,main ul,main ol,main pre,main table{margin:0 0 1rem}
+      main a{color:var(--accent)} pre{background:#efece6;padding:1rem;overflow:auto;border-radius:6px}
+      code{font:0.9em/1.5 ui-monospace,monospace} table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left}
+      footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font:0.85rem/1.5 system-ui,sans-serif}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/" data-downtown-brand>Downtown</a>
+        <nav data-downtown-nav></nav>
+      </header>
+      <main data-downtown-content></main>
+      <footer><span data-downtown-brand>Downtown</span> · built with Downtown</footer>
+    </div>
+  </body>
+</html>

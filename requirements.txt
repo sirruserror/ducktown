@@ -1,2 +1,2 @@
-markdown
-bs4
+markdown>=3.6
+beautifulsoup4>=4.12
