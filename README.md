@@ -2,8 +2,6 @@
 
 A tiny static site generator written in Zig. Markdown in, website out — with a JS/TS asset pipeline and custom Markdown syntax for extra features.
 
-Live site: <https://sirruserror.github.io/ducktown/>
-
 ## Requirements
 
 - **Zig 0.17.1** to build from source.

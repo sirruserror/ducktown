@@ -1,7 +1,7 @@
 {
   "title": "Ducktown",
   "description": "Ducktown is a tiny Zig static site generator with JS/TS bundling and custom Markdown syntax. Markdown in, website out.",
-  "base_url": "https://sirruserror.github.io/ducktown",
+  "base_url": "",
   "language": "en",
   "content_dir": "content",
   "output_dir": "public",
