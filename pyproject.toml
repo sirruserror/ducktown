@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "downtown-ssg"
+name = "ducktown-ssg"
 version = "0.2.0"
-description = "Downtown — a tiny Python static site generator."
+description = "Ducktown — a tiny Python static site generator."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "BSD-3-Clause"}
@@ -16,10 +16,10 @@ dependencies = [
 ]
 
 [project.scripts]
-downtown = "downtown.cli:main"
+ducktown = "ducktown.cli:main"
 
 [tool.setuptools]
-packages = ["downtown"]
+packages = ["ducktown"]
 
 [tool.setuptools.package-data]
-downtown = ["templates/*.html"]
+ducktown = ["templates/*.html"]

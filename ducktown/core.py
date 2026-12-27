@@ -144,7 +144,7 @@ def _apply_template(template: str, page: Page, cfg: dict[str, Any], pages: list[
             soup.body.append(s)
 
     # nav
-    nav = soup.find(attrs={"data-downtown-nav": True})
+    nav = soup.find(attrs={"data-ducktown-nav": True})
     if nav is not None:
         nav.clear()
         for p in pages:
@@ -157,18 +157,18 @@ def _apply_template(template: str, page: Page, cfg: dict[str, Any], pages: list[
             nav.append(a)
 
     # main content
-    main = soup.find(attrs={"data-downtown-content": True}) or soup.body
+    main = soup.find(attrs={"data-ducktown-content": True}) or soup.body
     if main is None:
-        raise BuildError("Template has no <body> and no data-downtown-content element.")
+        raise BuildError("Template has no <body> and no data-ducktown-content element.")
     content = BeautifulSoup(page.content_html, "html.parser")
     # Replace marker children, not the container itself.
-    if main.get("data-downtown-content") is not None:
+    if main.get("data-ducktown-content") is not None:
         main.clear()
     main.append(content)
 
     # brand / site name
-    for brand in soup.find_all(attrs={"data-downtown-brand": True}):
-        brand.string = str(cfg.get("title") or "Downtown")
+    for brand in soup.find_all(attrs={"data-ducktown-brand": True}):
+        brand.string = str(cfg.get("title") or "Ducktown")
 
     return str(soup)
 

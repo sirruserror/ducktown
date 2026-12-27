@@ -5,10 +5,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-DEFAULT_CONFIG_NAMES = ["downtown.json", "site.json", "config/Sitefile", "Sitefile", ".Site"]
+DEFAULT_CONFIG_NAMES = ["ducktown.json", "site.json", "config/Sitefile", "Sitefile", ".Site"]
 
 DEFAULT_CONFIG: dict[str, Any] = {
-    "title": "My Downtown Site",
+    "title": "My Ducktown Site",
     "description": "",
     "base_url": "",
     "language": "en",

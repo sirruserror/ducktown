@@ -23,12 +23,12 @@ def _cmd_init(args: argparse.Namespace) -> int:
     (target / "static").mkdir(parents=True, exist_ok=True)
     (target / "templates").mkdir(parents=True, exist_ok=True)
 
-    config = target / "downtown.json"
+    config = target / "ducktown.json"
     if not config.exists() or args.force:
         config.write_text(
             '{\n'
-            '  "title": "My Downtown Site",\n'
-            '  "description": "A small site built with Downtown.",\n'
+            '  "title": "My Ducktown Site",\n'
+            '  "description": "A small site built with Ducktown.",\n'
             '  "base_url": "",\n'
             '  "content_dir": "content",\n'
             '  "output_dir": "public",\n'
@@ -45,13 +45,13 @@ def _cmd_init(args: argparse.Namespace) -> int:
         index.write_text(
             "---\n"
             "title: Home\n"
-            "description: Welcome to my Downtown site.\n"
+            "description: Welcome to my Ducktown site.\n"
             "---\n\n"
-            "# Hello from Downtown\n\n"
-            "This site is built with **Downtown**, a tiny Python static site generator.\n\n"
+            "# Hello from Ducktown\n\n"
+            "This site is built with **Ducktown**, a tiny Python static site generator.\n\n"
             "- Edit `content/index.md`\n"
-            "- Run `downtown build`\n"
-            "- Run `downtown serve` for local preview\n",
+            "- Run `ducktown build`\n"
+            "- Run `ducktown serve` for local preview\n",
             encoding="utf-8",
         )
 
@@ -79,8 +79,8 @@ def _cmd_init(args: argparse.Namespace) -> int:
     if not gitignore.exists():
         gitignore.write_text("public/\n__pycache__/\n*.pyc\n", encoding="utf-8")
 
-    print(f"[*] Initialized Downtown site in {target}")
-    print("    next: cd into the folder, then run `downtown build` or `downtown serve`")
+    print(f"[*] Initialized Ducktown site in {target}")
+    print("    next: cd into the folder, then run `ducktown build` or `ducktown serve`")
     return 0
 
 
@@ -210,8 +210,8 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="downtown", description="Downtown ? a tiny Python static site generator.")
-    p.add_argument("--version", action="version", version=f"downtown {__version__}")
+    p = argparse.ArgumentParser(prog="ducktown", description="Ducktown ? a tiny Python static site generator.")
+    p.add_argument("--version", action="version", version=f"ducktown {__version__}")
     p.add_argument("--root", default=".", help="Project root (default: .)")
     p.add_argument("--config", help="Config file path (default: auto-detect)")
 
@@ -232,7 +232,7 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--config", default=argparse.SUPPRESS, help="Config file path")
     c.set_defaults(func=_cmd_clean)
 
-    i = sub.add_parser("init", help="Scaffold a new Downtown site")
+    i = sub.add_parser("init", help="Scaffold a new Ducktown site")
     i.add_argument("path", nargs="?", default=".")
     i.add_argument("--force", action="store_true")
     i.set_defaults(func=_cmd_init)

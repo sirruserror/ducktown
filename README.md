@@ -1,6 +1,6 @@
-# Downtown
+# Ducktown
 
-A tiny Python static site generator. Write Markdown, run `downtown build`, get a website.
+A tiny Python static site generator. Write Markdown, run `ducktown build`, get a website.
 
 ## Features
 
@@ -12,13 +12,13 @@ A tiny Python static site generator. Write Markdown, run `downtown build`, get a
 - **Sitemap** generation when `base_url` is set
 - **Clean templates** (bring your own, or use the built-in default)
 - **Pretty URLs** (`/about/` instead of `/about.html`) optional
-- **Legacy Sitefile support** for existing Downtown projects
+- **Legacy Sitefile support** for existing Ducktown projects
 
 ## Install
 
 ```bash
-git clone https://github.com/sirruserror/downtown.git
-cd downtown
+git clone https://github.com/sirruserror/ducktown.git
+cd ducktown
 pip install -e .
 ```
 
@@ -26,15 +26,15 @@ Or just install the dependencies and run it as a module:
 
 ```bash
 pip install -r requirements.txt
-python -m downtown --help
+python -m ducktown --help
 ```
 
 ## Quick start
 
 ```bash
-downtown init my-site
+ducktown init my-site
 cd my-site
-downtown serve --watch
+ducktown serve --watch
 ```
 
 Then open http://127.0.0.1:8000.
@@ -42,11 +42,11 @@ Then open http://127.0.0.1:8000.
 ## CLI
 
 ```text
-downtown init [path]            Scaffold a new site
-downtown new "Page title"       Create a new Markdown page in content/
-downtown build                  Build the site into the output directory
-downtown serve [--watch]        Build, serve locally, and optionally watch for changes
-downtown clean                  Remove the output directory
+ducktown init [path]            Scaffold a new site
+ducktown new "Page title"       Create a new Markdown page in content/
+ducktown build                  Build the site into the output directory
+ducktown serve [--watch]        Build, serve locally, and optionally watch for changes
+ducktown clean                  Remove the output directory
 
 Options:
   --root ROOT                   Project root (default: .)
@@ -58,7 +58,7 @@ Options:
 
 ```text
 my-site/
-  downtown.json      # site config
+  ducktown.json      # site config
   content/           # Markdown pages
     index.md
     about.md
@@ -68,12 +68,12 @@ my-site/
   public/            # build output (generated)
 ```
 
-## Config (`downtown.json`)
+## Config (`ducktown.json`)
 
 ```json
 {
-  "title": "My Downtown Site",
-  "description": "A small site built with Downtown.",
+  "title": "My Ducktown Site",
+  "description": "A small site built with Ducktown.",
   "base_url": "https://example.com",
   "content_dir": "content",
   "output_dir": "public",
@@ -102,17 +102,17 @@ Set `draft: true` to skip a page during build.
 
 ## Templates
 
-Templates are plain HTML. Downtown uses these hooks:
+Templates are plain HTML. Ducktown uses these hooks:
 
-- `data-downtown-content` — where page content is rendered
-- `data-downtown-nav` — filled with links to built pages
-- `data-downtown-brand` — replaced with the site title
+- `data-ducktown-content` — where page content is rendered
+- `data-ducktown-nav` — filled with links to built pages
+- `data-ducktown-brand` — replaced with the site title
 
 See `templates/default.html` for a working example.
 
 ## Legacy Sitefile projects
 
-Downtown 0.2 still builds the original `config/Sitefile` layout:
+Ducktown 0.2 still builds the original `config/Sitefile` layout:
 
 ```json
 {
