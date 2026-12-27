@@ -24,6 +24,7 @@ description: Ducktown is a tiny Zig static site generator with JS/TS bundling an
         <div class="fact"><dt>License</dt><dd>BSD-3-Clause</dd></div>
         <div class="fact"><dt>Needs</dt><dd>Zig 0.17</dd></div>
       </dl>
+      <p class="hero-made">This website was built with Ducktown 0.3.0.</p>
     </div>
 
     <div class="hero-visual">

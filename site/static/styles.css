@@ -511,6 +511,26 @@ code {
   white-space: nowrap;
 }
 
+.hero-made {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.hero-made::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(255, 194, 75, 0.16);
+}
+
 .hero-visual {
   position: relative;
   animation: lift 700ms 120ms var(--ease) both;
