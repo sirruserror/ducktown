@@ -1,11 +1,5 @@
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-dist/
-.eggs/
-.venv/
-venv/
+.zig-cache/
+zig-out/
 public/
 build/out/
 .DS_Store
